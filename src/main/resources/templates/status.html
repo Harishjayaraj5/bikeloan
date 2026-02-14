@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Check Loan Status</title>
+    <style>
+        .status {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 13px;
+    color: white;
+    display: inline-block;
+    min-width: 90px;
+    text-align: center;
+}
+
+.APPROVED {
+    background-color: #4CAF50;
+}
+
+.PENDING {
+    background-color: #FFC107;
+    color: black;
+}
+
+.REJECTED {
+    background-color: #F44336;
+}
+
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            padding: 40px;
+        }
+        .box {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Check Loan Status</h2>
+
+    <form method="get" action="/status">
+        <input type="text" name="name" placeholder="Enter your name" required>
+        <button type="submit">Check</button>
+    </form>
+
+    <table th:if="${loans}">
+        <tr>
+            <th>Bike</th>
+            <th>Amount</th>
+            <th>Status</th>
+        </tr>
+        <tr th:each="loan : ${loans}">
+            <td th:text="${loan.bikeModel}"></td>
+            <td th:text="${loan.loanAmount}"></td>
+            <span class="status"
+                  th:classappend="${loan.status}"
+                  th:text="${loan.status}">
+    </span>        </tr>
+    </table>
+</div>
+</body>
+</html>

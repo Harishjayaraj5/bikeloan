@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Loan Details</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+        .card {
+            width: 420px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Loan Application Details</h2>
+
+    <p><b>ID:</b> <span th:text="${loan.id}"></span></p>
+    <p><b>Name:</b> <span th:text="${loan.name}"></span></p>
+    <p><b>Bike Model:</b> <span th:text="${loan.bikeModel}"></span></p>
+    <p><b>Loan Amount:</b> ₹<span th:text="${loan.loanAmount}"></span></p>
+    <p><b>Status:</b> <span th:text="${loan.status}"></span></p>
+
+    <a class="back" href="/admin">⬅ Back to Admin</a>
+</div>
+
+</body>
+</html>

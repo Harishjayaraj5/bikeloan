@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Activity</title>
+</head>
+<body>
+
+<h2>Admin Activity Log</h2>
+
+<table border="1">
+    <tr>
+        <th>Action</th>
+        <th>Loan ID</th>
+        <th>Time</th>
+    </tr>
+
+    <tr th:each="a : ${activities}">
+        <td th:text="${a.action}"></td>
+        <td th:text="${a.loanId}"></td>
+        <td th:text="${a.timestamp}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

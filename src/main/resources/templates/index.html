@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bike Loan Application</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: #fff;
+        }
+
+        .container {
+            width: 400px;
+            margin: 60px auto;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .error {
+            color: #ffdddd;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+<h1>Index page loaded</h1>
+
+<p style="color:red" th:if="${error}" th:text="${error}"></p>
+<p style="color: #00ff88; font-weight: bold;"
+   th:if="${param.success}">
+    ✅ Application submitted successfully!
+</p>
+
+<div class="container">
+    <h1>Bike Loan Application</h1>
+
+    <form th:action="@{/apply}" th:object="${loanApplication}" method="post">
+
+        <label>Name</label>
+        <input type="text" th:field="*{name}">
+        <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+        <label>Bike Model</label>
+        <input type="text" th:field="*{bikeModel}">
+        <div class="error" th:if="${#fields.hasErrors('bikeModel')}" th:errors="*{bikeModel}"></div>
+
+        <label>Loan Amount</label>
+        <input type="number" th:field="*{loanAmount}">
+        <div class="error" th:if="${#fields.hasErrors('loanAmount')}" th:errors="*{loanAmount}"></div>
+
+        <button type="submit">Apply</button>
+    </form>
+
+
+
+</div>
+</body>
+</html>

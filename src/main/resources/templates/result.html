@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Application Result</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 40px;
+        }
+        .box {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+        h2 {
+            color: green;
+            text-align: center;
+        }
+        p {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>✅ Application Submitted</h2>
+
+    <p><b>Name:</b> <span th:text="${loan.name}"></span></p>
+    <p><b>Bike Model:</b> <span th:text="${loan.bikeModel}"></span></p>
+    <p><b>Loan Amount:</b> ₹<span th:text="${loan.loanAmount}"></span></p>
+    <p><b>Status:</b> <span th:text="${loan.status}"></span></p>
+
+    <br>
+    <a href="/">Apply Another Loan</a>
+</div>
+
+</body>
+</html>
